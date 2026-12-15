@@ -1,0 +1,17 @@
+# KW_2014 with ionizable-lipid Morgan (mfp) + Mordred PCs in place of the 20
+# LiON fingerprint PCs. Same data, target and benchmark settings as
+# KW_2014.yaml; only the GP's feature columns differ. This is the
+# "GP-UCB, Morgan+Mordred FPs" arm of Supplementary Fig. 1.
+name: KW_2014_mfp_mordred
+path: ../../data/KW_2014_processed.csv   # relative to this file
+target: Experiment_value
+parameters:
+  - name: ionizablelipid_structure_pca
+    type: ComponentParameter
+    families:
+      - {prefix: ionizablelipid_mfp_pc, n: 3}
+      - {prefix: ionizablelipid_mordred_pc, n: 3}
+
+benchmark:
+  initial_size: 118
+  allow_duplicate_points: true

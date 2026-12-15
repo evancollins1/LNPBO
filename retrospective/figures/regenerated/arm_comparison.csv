@@ -1,0 +1,9 @@
+dataset,arm,seeds,auc_of_median,seeds_found_all_top5,batch_median_reaches_ceiling,batch_median_within_1pct,median_batch_to_find
+KW_2014,"GP-UCB, LiON FPs",3,64.15,3/3,7,1,7.0
+KW_2014,"GP-UCB, Morgan+Mordred FPs",3,63.51,1/3,,3,13.0
+KW_2014,RF-UCB,3,63.9,1/3,,2,14.0
+KW_2014,Random,3,53.43,0/3,,,
+YZ_2022,GP-UCB,3,60.11,3/3,5,4,5.0
+YZ_2022,RF-UCB,3,60.77,3/3,2,2,2.0
+YZ_2022,RF (greedy),3,60.81,3/3,2,2,2.0
+YZ_2022,Random,3,47.84,0/3,,,

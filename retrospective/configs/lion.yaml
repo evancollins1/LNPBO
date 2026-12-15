@@ -1,0 +1,34 @@
+# Greedy LiON (chemprop MPNN) active learning on KW_2014.
+# Batch sizes and the initial set match the random and BO arms in benchmark.yaml,
+# so this arm shares batch 0 with them for any given seed.
+name: KW_2014
+data_path: data/KW_2014_processed.csv   # relative to retrospective/
+target: Experiment_value
+
+num_batches: 15
+batch_size: 24
+top_n: 5
+initial_size: 118
+init_cutoff_pct: 75          # y <= min + 75% of (max - min); same rule as the BO arm
+
+# How chemprop gets a validation set each round:
+#   all     - train on every labeled LNP, validation points at the same file
+#             (epoch selection is in-sample; effectively a fixed epoch budget)
+#   holdout - hold out val_fraction of the labeled LNPs, redrawn each round
+val_mode: all
+val_fraction: 0.1
+
+epochs: 30
+ensemble_size: 1
+
+# KW_2014 varies only the ionizable lipid, so there are no non-constant
+# formulation features to pass: chemprop trains on SMILES alone.
+smiles_column: IL_SMILES
+extra_x_columns: []
+
+# Absolute paths if the executables are not on PATH; a chemprop hpopt config
+# file can go in config_path.
+chemprop_train: chemprop_train
+chemprop_predict: chemprop_predict
+config_path: null
+extra_train_args: []

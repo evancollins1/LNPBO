@@ -1,0 +1,15 @@
+# Kauffman et al. 2014: 1182 LNPs, the ionizable lipid is the only variable.
+# GP features: the 20 LiON fingerprint PCs. Truncate them from the command line
+# with e.g. --features lion_fp_PC=6.
+name: KW_2014
+path: ../../data/KW_2014_processed.csv   # relative to this file
+target: Experiment_value
+parameters:
+  - name: ionizablelipid_structure_pca
+    type: ComponentParameter
+    families:
+      - {prefix: lion_fp_PC, n: 20}
+
+benchmark:
+  initial_size: 118               # ~10% of 1182 LNPs
+  allow_duplicate_points: true    # 1182 rows but only 1157 unique lipids

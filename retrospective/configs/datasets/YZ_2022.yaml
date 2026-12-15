@@ -1,0 +1,30 @@
+# Zhu et al. 2022 (pDNA): 1080 LNPs over 6 helper lipids, N:P ratio and molar ratios.
+# Helper-lipid structure enters as k Morgan (mfp) PCs plus k Mordred PCs, k = 3
+# in the main figure. Vary it with e.g.
+#   --features helperlipid_mfp_pc=2 helperlipid_mordred_pc=2
+name: YZ_2022_pdna
+path: ../../data/YZ_2022_pdna_processed.csv   # relative to this file
+target: transfection_pdna_log_zscore
+parameters:
+  - name: helperlipid_structure_pca
+    type: ComponentParameter
+    families:
+      - {prefix: helperlipid_mfp_pc, n: 3}
+      - {prefix: helperlipid_mordred_pc, n: 3}
+
+  - name: np_ratio
+    type: DiscreteParameter
+    columns:
+      - np_ratio
+
+  - name: ratios
+    type: MixtureRatiosParameter
+    columns:
+      - ionizablelipid_molratio
+      - helperlipid_molratio
+      - cholesterol_molratio
+      - peg_molratio
+
+benchmark:
+  initial_size: 108               # ~10% of 1080 LNPs
+  allow_duplicate_points: false

@@ -1,0 +1,34 @@
+# Default settings for the retrospective benchmark (LEAP Figure 2).
+#
+# kappa and gp_alpha are the values selected by the pre-specified kappa x alpha
+# sweep on YZ_2022 and then applied unchanged to KW_2014 (see
+# ../README.md#hyperparameters). Dataset-specific settings live in
+# configs/datasets/<name>.yaml under `benchmark:` and override these; anything
+# passed with --set on the command line overrides both and is recorded in the
+# results folder name.
+num_batches: 15
+batch_size: 24
+top_n: 5                    # metric: mean of the top-N values found so far
+init_scheme: lower_range    # lower_range | uniform | space_filling
+init_cutoff_pct: 75         # lower_range: keep LNPs with y <= min + pct/100 * (max - min)
+
+# Gaussian process surrogate (sklearn GaussianProcessRegressor through bayes_opt).
+# The GP's own hyperparameters (Matern 5/2 length scales, signal variance) are fit
+# by maximizing the log marginal likelihood at every batch with gp_n_restarts
+# restarts; gp_alpha is the kernel-diagonal term (jitter and observation noise).
+gp_alpha: 0.3
+gp_n_restarts: 20
+kappa: 1                    # UCB exploration weight
+xi: 0.0                     # expected-improvement margin (strategy "ei" only)
+
+# Random forest surrogate (strategy "rf").
+rf_n_estimators: 300
+rf_min_samples_leaf: 1
+
+# XGBoost bootstrap ensemble (strategy "xgb").
+xgb_n_members: 10
+xgb_n_estimators: 300
+xgb_max_depth: 6
+xgb_learning_rate: 0.1
+
+seeds: [1, 30]              # inclusive range of random seeds

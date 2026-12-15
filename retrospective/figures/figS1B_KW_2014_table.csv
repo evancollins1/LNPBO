@@ -1,0 +1,6 @@
+Arm,AUC of median trajectory (batches 0-15),Seeds that found all top 5,Batch where median trajectory reaches ceiling,Batch where median trajectory is within 1% of ceiling
+"GP-UCB, LiON FPs (κ=1, α=0.3)",63.42,30/30,9,3
+"GP-UCB, Morgan+Mordred FPs (κ=1, α=0.3)",62.96,17/30,15,5
+"RF-UCB, LiON FPs (κ=1)",63.18,18/30,13,4
+LiON (greedy),60.33,30/30,9,6
+Random,54.59,0/30,NA,NA
